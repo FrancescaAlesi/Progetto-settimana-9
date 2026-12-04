@@ -13,7 +13,9 @@ class SingleMovie extends Component {
 
   handleOpen = () =>
     this.setState({ showModal: true, activeTab: "recensioni" });
+
   handleClose = () => this.setState({ showModal: false });
+
   handleTabChange = (tab) => this.setState({ activeTab: tab });
 
   render() {
@@ -22,30 +24,33 @@ class SingleMovie extends Component {
 
     return (
       <>
+        {/* Colonna della griglia contenente la locandina cliccabile */}
         <Col>
           <div className="cursor-pointer" onClick={this.handleOpen}>
             <Poster src={movie.Poster} alt={movie.Title} />
           </div>
         </Col>
 
+        {/* Modale con titolo del film e contenuto suddiviso in 3 schede */}
         <Modal
-          show={this.state.showModal}
+          show={showModal}
           onHide={this.handleClose}
           centered
+          size="lg"
           contentClassName="bg-dark text-light border-secondary"
         >
           <Modal.Header
             closeButton
             closeVariant="white"
-            className="border-secondary"
+            className="border-0 pb-0"
           >
-            <Modal.Title className="fs-5">
+            <Modal.Title className="fs-4 fw-bold">
               {movie.Title} ({movie.Year})
             </Modal.Title>
           </Modal.Header>
 
           <Modal.Body>
-            {/* Barra di navigazione con i 3 bottoni */}
+            {/* Barra di navigazione con i 3 bottoni per cambiare sezione */}
             <Nav className="netflix-tabs mb-3">
               <Nav.Item>
                 <Nav.Link
@@ -57,6 +62,7 @@ class SingleMovie extends Component {
                   Recensioni
                 </Nav.Link>
               </Nav.Item>
+
               <Nav.Item>
                 <Nav.Link
                   as="button"
@@ -67,6 +73,7 @@ class SingleMovie extends Component {
                   Dettagli
                 </Nav.Link>
               </Nav.Item>
+
               <Nav.Item>
                 <Nav.Link
                   as="button"
@@ -79,12 +86,18 @@ class SingleMovie extends Component {
               </Nav.Item>
             </Nav>
 
-            {/* Contenuto dinamico in base al bottone scelto */}
+            {/* Render condizionale: mostra solo il componente corrispondente alla tab attiva */}
             {activeTab === "recensioni" && (
               <CommentArea elementId={movie.imdbID} />
             )}
 
-            {activeTab === "dettagli" && <MovieDetails imdbID={movie.imdbID} />}
+            {activeTab === "dettagli" && (
+              <MovieDetails
+                movie={movie}
+                isFavorite={this.props.isFavorite}
+                onToggleFavorite={this.props.onToggleFavorite}
+              />
+            )}
 
             {activeTab === "trailer" && (
               <MovieTrailer

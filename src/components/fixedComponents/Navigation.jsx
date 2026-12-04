@@ -1,6 +1,6 @@
 import { Component } from "react";
-import { Navbar, Nav, Form, Container } from "react-bootstrap";
-import { BsBellFill, BsPersonFill } from 'react-icons/bs';
+import { Navbar, Nav, Form, Container, Badge } from "react-bootstrap";
+import { BsBellFill, BsPersonFill } from "react-icons/bs";
 
 class Navigation extends Component {
   state = {
@@ -12,17 +12,23 @@ class Navigation extends Component {
     this.props.onSearch(this.state.searchText);
   };
 
-  handleReset = () => {
+  handleSectionClick = (e, section) => {
+    e.preventDefault();
     this.setState({ searchText: "" });
-    this.props.onSearch("");
+    this.props.onSelectSection(section);
   };
 
   render() {
+    const { activeSection, myListCount } = this.props;
+
     return (
       <Navbar expand="lg" variant="dark" className="px-4 py-2 netflix-navbar">
         <Container fluid className="px-0">
-          {/* Logo Netflix */}
-          <Navbar.Brand href="#home" onClick={this.handleReset}>
+          {/* Logo Netflix: riporta alla Home */}
+          <Navbar.Brand
+            href="#home"
+            onClick={(e) => this.handleSectionClick(e, "home")}
+          >
             <img
               src="/netflix_logo.png"
               alt="Netflix Logo"
@@ -34,21 +40,57 @@ class Navigation extends Component {
           <Navbar.Toggle aria-controls="netflix-navbar" />
 
           <Navbar.Collapse id="netflix-navbar">
-            {/* Link */}
+            {/* Link della navbar */}
             <Nav className="me-auto">
-              <Nav.Link href="#home" onClick={this.handleReset}>
+              <Nav.Link
+                href="#home"
+                active={activeSection === "home"}
+                className={activeSection === "home" ? "fw-bold" : ""}
+                onClick={(e) => this.handleSectionClick(e, "home")}
+              >
                 Home
               </Nav.Link>
 
-              <Nav.Link href="#tv-shows" className="active fw-bold">
+              <Nav.Link
+                href="#tv-shows"
+                active={activeSection === "tv-shows"}
+                className={activeSection === "tv-shows" ? "fw-bold" : ""}
+                onClick={(e) => this.handleSectionClick(e, "tv-shows")}
+              >
                 Tv Shows
               </Nav.Link>
 
-              <Nav.Link href="#movies">Movies</Nav.Link>
+              <Nav.Link
+                href="#movies"
+                active={activeSection === "movies"}
+                className={activeSection === "movies" ? "fw-bold" : ""}
+                onClick={(e) => this.handleSectionClick(e, "movies")}
+              >
+                Movies
+              </Nav.Link>
 
-              <Nav.Link href="#recently-added">Recently Added</Nav.Link>
+              <Nav.Link
+                href="#recently-added"
+                active={activeSection === "recently-added"}
+                className={activeSection === "recently-added" ? "fw-bold" : ""}
+                onClick={(e) => this.handleSectionClick(e, "recently-added")}
+              >
+                Recently Added
+              </Nav.Link>
 
-              <Nav.Link href="#my-list">My List</Nav.Link>
+              <Nav.Link
+                href="#my-list"
+                active={activeSection === "my-list"}
+                className={activeSection === "my-list" ? "fw-bold" : ""}
+                onClick={(e) => this.handleSectionClick(e, "my-list")}
+              >
+                My List{" "}
+                {myListCount > 0 && (
+                  <Badge bg="danger" pill className="ms-1">
+                    {myListCount}
+                  </Badge>
+                )}
+              </Nav.Link>
             </Nav>
 
             {/* Campo di ricerca, etichetta KIDS e icone */}
@@ -76,4 +118,4 @@ class Navigation extends Component {
   }
 }
 
-export default Navigation; 
+export default Navigation;

@@ -4,7 +4,7 @@ import Loading from "./Loading";
 import ErrorAlert from "./ErrorAlert";
 
 class MovieTrailer extends Component {
-    state = {
+  state = {
     videoId: null,
     isLoading: false,
     errore: null,
@@ -37,7 +37,6 @@ class MovieTrailer extends Component {
 
       const data = await response.json();
 
-      // Estrae il videoId del primo video
       if (data.items && data.items.length > 0) {
         this.setState({ videoId: data.items[0].id.videoId });
       } else {
@@ -58,13 +57,8 @@ class MovieTrailer extends Component {
     const { title, year } = this.props;
     const { videoId, isLoading, errore } = this.state;
 
-    // 1. Spinner durante il caricamento
     if (isLoading) return <Loading />;
-
-    // 2. Messaggio di errore in caso di problemi con la chiave o la rete
     if (errore) return <ErrorAlert messaggio={errore} />;
-
-    // 3. Evita il render se videoId non è ancora disponibile
     if (!videoId) return null;
 
     return (
