@@ -14,3 +14,14 @@ export const checkOmdb = (data) => {
   if (data.Response === "False") throw new Error(data.Error);
   return data;
 };
+
+const YOUTUBE_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search";
+
+export const youtubeTrailerUrl = (query) =>
+  `${YOUTUBE_SEARCH_URL}?${new URLSearchParams({
+    part: "snippet",
+    q: query,
+    type: "video",
+    maxResults: "1",
+    key: import.meta.env.VITE_YOUTUBE_KEY,
+  })}`;

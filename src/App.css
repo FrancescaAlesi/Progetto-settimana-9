@@ -40,3 +40,27 @@ body {
   color: #8c8c8c !important;
   opacity: 1;
 }
+
+.netflix-tabs {
+  border-bottom: 1px solid #343a40;
+}
+
+.netflix-tabs .nav-link {
+  color: #8c8c8c;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.netflix-tabs .nav-link:hover {
+  color: #ffffff;
+}
+
+.netflix-tabs .nav-link.active {
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border-bottom: 3px solid #e50914 !important;
+}
