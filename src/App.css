@@ -1,6 +1,6 @@
 /* Sfondo di tutta l'app */
 body {
-  background-color: #141414;
+  background-color: #1b1b1b;
   color: #ffffff;
 }
 
@@ -17,6 +17,16 @@ body {
   cursor: pointer;
 }
 
+.netflix-poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.netflix-poster:hover {
+  transform: scale(1.05);
+}
+
 .netflix-footer-container {
   max-width: 900px;
 }
@@ -30,8 +40,3 @@ body {
   color: #8c8c8c !important;
   opacity: 1;
 }
-
-/* Dimensione del logo Netflix nella navbar */
-/* .netflix-logo {
-  width: 200px;
-} */

@@ -1,38 +1,54 @@
-import { Component } from 'react'
-import { Container } from 'react-bootstrap'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import './App.css'
-import Header from './components/fixedComponents/Header'
-import Footer from './components/fixedComponents/Footer'
+import { Component } from "react";
+import { Container } from "react-bootstrap";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+import Navigation from "./components/fixedComponents/Navigation";
+import Footer from "./components/fixedComponents/Footer";
+import GenresToolbar from "./components/GenresToolbar";
+import MovieGallery from "./components/MovieGallery";
+import GALLERIE from "./gallerie";
 
 class App extends Component {
   state = {
-    query: '',
-  }
+    query: "",
+  };
 
   handleSearch = (query) => {
-    this.setState({ query })
-  }
+    this.setState({ query });
+  };
 
   render() {
+    const { query } = this.state;
+
     return (
       <>
-        <Header onSearch={this.handleSearch} />
+        {/* Navbar sempre visibile con sfondo più scuro (#141414) */}
+        <Navigation onSearch={this.handleSearch} />
 
-        <Container fluid className="px-4 py-5">
-          {this.state.query ? (
-            <h4>Risultati per: "{this.state.query}"</h4>
+        {/* Contenuto principale con sfondo leggermente più chiaro (#1b1b1b) */}
+        <Container fluid className="px-4 pt-3">
+          {/* Barra "TV Shows" e "Genres": resta sempre visibile anche durante una ricerca */}
+          <GenresToolbar titolo="TV Shows" />
+
+          {/* Cambia solo la parte centrale: risultati della ricerca oppure le 3 gallerie della home */}
+          {query ? (
+            <MovieGallery
+              key={query}
+              titolo={`Risultati per "${query}"`}
+              query={query}
+            />
           ) : (
-            <p className="text-secondary">
-              Qui verranno caricate le gallerie dei film.
-            </p>
+            GALLERIE.map((g) => (
+              <MovieGallery key={g.query} titolo={g.titolo} query={g.query} />
+            ))
           )}
         </Container>
 
+        {/* Footer sempre visibile in basso */}
         <Footer />
       </>
-    )
+    );
   }
 }
 
-export default App
+export default App;
