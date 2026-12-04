@@ -1,0 +1,37 @@
+/* Sfondo di tutta l'app */
+body {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+/* Sfondo barra di navigazione superiore */
+.netflix-navbar {
+  background-color: #141414;
+}
+
+.netflix-logo {
+  width: 100px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.netflix-footer-container {
+  max-width: 900px;
+}
+
+.netflix-footer a:hover {
+  text-decoration: underline !important;
+  color: #b3b3b3 !important;
+}
+
+.netflix-search::placeholder {
+  color: #8c8c8c !important;
+  opacity: 1;
+}
+
+/* Dimensione del logo Netflix nella navbar */
+/* .netflix-logo {
+  width: 200px;
+} */
