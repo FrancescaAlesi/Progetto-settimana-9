@@ -30,7 +30,7 @@ class Navigation extends Component {
             onClick={(e) => this.handleSectionClick(e, "home")}
           >
             <img
-              src="/netflix_logo.png"
+              src="/logo.png"
               alt="Netflix Logo"
               className="netflix-logo"
             />
